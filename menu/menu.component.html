@@ -1,0 +1,15 @@
+<ul class="menu-items">
+  <li
+    *ngFor="let item of _items; trackBy: trackByTitle"
+    appMenuItem
+    [menuItem]="item"
+    [badge]="item.badge"
+    [class.menu-group]="item.group"
+    (hoverItem)="onHoverItem($event)"
+    (toggleSubMenu)="onToggleSubMenu($event)"
+    (selectItem)="onSelectItem($event)"
+    (itemClick)="onItemClick($event)"
+    class="menu-item"
+    [style.display]="item.hidden ? 'none' : 'block'"
+  ></li>
+</ul>

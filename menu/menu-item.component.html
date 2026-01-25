@@ -1,0 +1,111 @@
+<span *ngIf="menuItem.group" class="menu-group">
+  <i *ngIf="menuItem.icon" [class]="getIconClass(menuItem.icon)" class="menu-icon"></i>
+  {{ menuItem.title }}
+</span>
+
+<a
+  *ngIf="menuItem.link && !menuItem.url && !menuItem.children && !menuItem.group"
+  [routerLink]="menuItem.link"
+  [queryParams]="menuItem.queryParams"
+  [fragment]="menuItem.fragment"
+  [queryParamsHandling]="menuItem.queryParamsHandling"
+  [preserveFragment]="menuItem.preserveFragment"
+  [skipLocationChange]="menuItem.skipLocationChange"
+  [attr.target]="menuItem.target"
+  [attr.title]="menuItem.title"
+  [attr.role]="menuItem.ariaRole"
+  [class.active]="menuItem.selected"
+  (mouseenter)="onHoverItem(menuItem)"
+  (click)="onItemClick(menuItem, $event)"
+  class="menu-link"
+>
+  <i *ngIf="menuItem.icon" [class]="getIconClass(menuItem.icon)" class="menu-icon"></i>
+  <span class="menu-title">{{ menuItem.title }}</span>
+  <span *ngIf="badge" [class]="getBadgeClass()" [class.badge-dot]="badge.dotMode">
+    <ng-container *ngIf="!badge.dotMode">
+      {{ badge.text }}
+    </ng-container>
+  </span>
+</a>
+
+<a
+  *ngIf="menuItem.url && !menuItem.children && !menuItem.link && !menuItem.group"
+  [attr.href]="menuItem.url"
+  [attr.target]="menuItem.target"
+  [attr.title]="menuItem.title"
+  [attr.role]="menuItem.ariaRole"
+  [class.active]="menuItem.selected"
+  (mouseenter)="onHoverItem(menuItem)"
+  (click)="onSelectItem(menuItem)"
+  class="menu-link"
+>
+  <i *ngIf="menuItem.icon" [class]="getIconClass(menuItem.icon)" class="menu-icon"></i>
+  <span class="menu-title">{{ menuItem.title }}</span>
+  <span *ngIf="badge" [class]="getBadgeClass()" [class.badge-dot]="badge.dotMode">
+    <ng-container *ngIf="!badge.dotMode">
+      {{ badge.text }}
+    </ng-container>
+  </span>
+</a>
+
+<a
+  *ngIf="!menuItem.children && !menuItem.link && !menuItem.url && !menuItem.group"
+  [attr.target]="menuItem.target"
+  [attr.title]="menuItem.title"
+  [attr.role]="menuItem.ariaRole"
+  [class.active]="menuItem.selected"
+  (mouseenter)="onHoverItem(menuItem)"
+  (click)="onItemClick(menuItem, $event)"
+  class="menu-link"
+>
+  <i *ngIf="menuItem.icon" [class]="getIconClass(menuItem.icon)" class="menu-icon"></i>
+  <span class="menu-title">{{ menuItem.title }}</span>
+  <span *ngIf="badge" [class]="getBadgeClass()" [class.badge-dot]="badge.dotMode">
+    <ng-container *ngIf="!badge.dotMode">
+      {{ badge.text }}
+    </ng-container>
+  </span>
+</a>
+
+<ng-container *ngIf="menuItem.children">
+  <a
+    (click)="onToggleSubMenu(menuItem, $event)"
+    [attr.target]="menuItem.target"
+    [attr.title]="menuItem.title"
+    [attr.aria-expanded]="isExpanded()"
+    [attr.role]="menuItem.ariaRole"
+    [class.active]="menuItem.selected"
+    (mouseenter)="onHoverItem(menuItem)"
+    href="#"
+    class="menu-link menu-link-with-children"
+  >
+    <i *ngIf="menuItem.icon" [class]="getIconClass(menuItem.icon)" class="menu-icon"></i>
+    <span class="menu-title">{{ menuItem.title }}</span>
+    <span *ngIf="badge" [class]="getBadgeClass()" [class.badge-dot]="badge.dotMode">
+      <ng-container *ngIf="!badge.dotMode">
+        {{ badge.text }}
+      </ng-container>
+    </span>
+    <i [class]="getExpandStateIconClass()" class="expand-state"></i>
+  </a>
+  
+  <ul
+    [class.collapsed]="!isExpanded()"
+    [class.expanded]="isExpanded()"
+    class="menu-items"
+  >
+    <li
+      *ngFor="let item of menuItem.children; trackBy: trackByTitle"
+      appMenuItem
+      [menuItem]="item"
+      [badge]="item.badge"
+      [class.menu-group]="item.group"
+      (hoverItem)="onHoverItem($event)"
+      (toggleSubMenu)="toggleSubMenu.emit($event)"
+      (selectItem)="selectItem.emit($event)"
+      (itemClick)="itemClick.emit($event)"
+      class="menu-item"
+      [style.display]="item.hidden ? 'none' : 'block'"
+    ></li>
+  </ul>
+</ng-container>
